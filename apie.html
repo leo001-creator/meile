@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#6f2948"><title>Mūsų skaičių žaidimas ♥</title>
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body data-page="numbers">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">♥</span><span><b data-site-title>Mūsų mažas pasaulis</b><small data-couple-names>Domantukas ♥ Vaivutė</small></span></a>
+    <nav class="main-nav" aria-label="Pagrindinis meniu"><a href="index.html">Pradžia</a><a href="istorija.html">Mūsų istorija</a><a href="akimirkos.html">Akimirkos</a><a href="laiskas.html">Laiškas</a><a href="mintys.html">Mintys</a><a href="laikrodis.html">Meilės laikrodis</a><a class="active" href="apie.html">Skaičių žaidimas</a></nav>
+    <a class="button button-outline edit-site-link" href="redaguoti.html">✎ Redaguoti</a>
+    <button class="button button-outline install-button" id="install-app" type="button" hidden>Įdiegti</button><button class="icon-button theme-toggle" type="button" aria-label="Keisti spalvų temą">☾</button>
+  </header>
+  <main class="page-shell inner-page number-page">
+    <section class="page-intro"><p class="eyebrow">ŽAIDIMAI, REKORDAI IR MAŽI IŠŠŪKIAI</p><h1>Mūsų skaičių <em>pasaulis.</em></h1><p>Čia skaičiai virsta žaidimais. Rinkite širdeles, spėkite paslėptą skaičių ir kurkite savo rekordus. Viskas išsaugoma šiame įrenginyje.</p></section>
+    <section class="number-stat-grid">
+      <article class="number-stat"><span>⌛</span><small>Laikas nuo jūsų pradžios</small><strong id="number-days">—</strong><em>dienų</em></article>
+      <article class="number-stat"><span>💬</span><small>Išsaugoti pokalbiai</small><strong id="number-messages">0</strong><em>žinučių</em></article>
+      <article class="number-stat"><span>♡</span><small>Surinktos širdelės</small><strong id="number-hearts">0</strong><em>maži geri dalykai</em></article>
+    </section>
+    <section class="number-game-grid">
+      <article class="number-game-card heart-factory">
+        <p class="eyebrow">ŽAIDIMAS NR. 01</p><h2>Širdelių <em>fabrikas.</em></h2><p class="number-description">Spauskite ir rinkite bendras širdeles. Galite pasirinkti tikslą arba įjungti begalybės režimą.</p>
+        <div class="heart-score" aria-live="polite"><span>♥</span><strong id="game-heart-total">0</strong><small>surinkta širdelių</small></div>
+        <div class="heart-progress"><div id="heart-progress-fill"></div></div><p class="progress-caption" id="heart-progress-label">Tikslas: 100 širdelių</p>
+        <div class="number-actions"><button class="button" id="add-one-heart" type="button">+1 Širdelė ♥</button><button class="button button-outline" id="add-ten-hearts" type="button">+10</button></div>
+        <div class="field-row"><label class="number-field">Tikslas<select class="field" id="heart-goal"><option value="100">100</option><option value="500">500</option><option value="1000" selected>1 000</option><option value="10000">10 000</option><option value="infinity">∞ Begalybė</option></select></label><button class="button button-quiet" id="reset-heart-game" type="button">Pradėti iš naujo</button></div>
+      </article>
+      <article class="number-game-card guess-game">
+        <p class="eyebrow">ŽAIDIMAS NR. 02</p><h2>Atspėk <em>skaičių.</em></h2><p class="number-description">Kompiuteris parinko skaičių nuo 1 iki 100. Atspėkite jį su kuo mažiau bandymų.</p>
+        <div class="guess-display"><strong id="guess-hint">?</strong><span id="guess-status">Koks tai skaičius?</span></div>
+        <form class="guess-form" id="guess-form"><input class="field" type="number" id="guess-input" min="1" max="100" placeholder="1–100" required><button class="button" type="submit">Spėti</button></form>
+        <p class="guess-attempts">Bandymų: <strong id="guess-attempts">0</strong></p><p class="form-feedback" id="guess-feedback" aria-live="polite"></p>
+        <div class="guess-record"><span>🏆 Geriausias rezultatas</span><strong id="guess-best">—</strong><small>mažiausiai bandymų</small></div>
+        <button class="button button-outline" id="new-guess-game" type="button">Naujas skaičius ↻</button>
+      </article>
+    </section>
+    <section class="number-challenge-card">
+      <div><p class="eyebrow">DIENOS SKAIČIUS</p><h2>Jūsų mažas <em>skaičių iššūkis.</em></h2><p id="daily-number-message">Kiekvieną dieną – naujas skaičius ir nauja proga kartu nuveikti ką nors smagaus.</p></div>
+      <div class="daily-number-wrap"><strong id="daily-number">—</strong><span>šiandienos skaičius</span><button class="button button-light" id="draw-daily-number" type="button">Traukti skaičių ✧</button></div>
+    </section>
+    <section class="daily-card"><div class="daily-symbol">∞</div><div><p class="eyebrow">JŪSŲ TAISYKLĖ</p><h2>Rekordai neturi <em>ribų.</em></h2><p>Čia galite rinkti tiek širdelių ir prisiminimų, kiek tik norite. O svarbiausias skaičius – kiek gerų akimirkų dar laukia.</p></div><a class="button button-outline" href="redaguoti.html">Keisti skaičius</a></section>
+  </main>
+  <footer class="site-footer"><span data-footer-message>Jūsų istorija – jūsų taisyklės. ♥</span><span class="offline-status" id="offline-status"><i></i> Tikrinamas ryšys…</span></footer>
+  <script src="script.js"></script>
+</body></html>

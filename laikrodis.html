@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6f2948">
+  <meta name="description" content="Domantuko ir Vaivutės meilės laikrodis, prisiminimai ir mažos bendros statistikos. Veikia ir be interneto.">
+  <title>Domantukas ♥ Vaivutė – Meilės laikrodis</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="clock">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">♥</span><span><b data-site-title>Mūsų mažas pasaulis</b><small data-couple-names>Domantukas ♥ Vaivutė</small></span></a>
+    <nav class="main-nav" aria-label="Pagrindinis meniu">
+      <a href="index.html">Pradžia</a><a href="istorija.html">Mūsų istorija</a><a href="akimirkos.html">Akimirkos</a><a href="laiskas.html">Laiškas</a><a href="mintys.html">Mintys</a><a class="active" href="laikrodis.html">Meilės laikrodis</a><a href="apie.html">Skaičių žaidimas</a>
+    </nav><a class="button button-outline edit-site-link" href="redaguoti.html">✎ Redaguoti</a>
+    <button class="button button-outline install-button" id="install-app" type="button" hidden>Įdiegti</button>
+    <button class="icon-button theme-toggle" type="button" aria-label="Keisti spalvų temą" title="Keisti temą">☾</button>
+  </header>
+
+  <main class="page-shell inner-page clock-page">
+    <section class="page-intro">
+      <p class="eyebrow">DU ŽMONĖS. VIENA ISTORIJA. ♥</p>
+      <h1><span data-couple-name-a>Domantukas</span> <em>&</em> <span data-couple-name-b>Vaivutė</span></h1>
+      <p>Mažas puslapis dideliems jausmams. Čia skaičiuojame laiką, prisiminimus ir visas mažas akimirkas, kurios yra tik mūsų.</p>
+    </section>
+
+    <section class="love-clock-hero" aria-labelledby="love-clock-title">
+      <div class="clock-glow"></div><div class="clock-heart">♥</div>
+      <p class="clock-overline">KIEK LAIKO MES JAU KARTU?</p>
+      <h2 id="love-clock-title">Mūsų meilės laikrodis</h2>
+      <div class="clock-digits" aria-live="polite">
+        <div><strong id="love-days">—</strong><span>dienų</span></div>
+        <i>:</i><div><strong id="love-hours">—</strong><span>valandų</span></div>
+        <i>:</i><div><strong id="love-minutes">—</strong><span>minučių</span></div>
+        <i>:</i><div><strong id="love-seconds">—</strong><span>sekundžių</span></div>
+      </div>
+      <p class="clock-caption" id="love-clock-status">Įrašykite jūsų oficialios draugystės pradžios datą žemiau. ♥</p>
+      <div class="clock-shimmer" aria-hidden="true">✦　♡　✧　♡　✦</div>
+    </section>
+
+    <section class="clock-settings-card">
+      <div class="clock-section-title"><span class="mini-icon">⌁</span><div><p class="eyebrow">MŪSŲ PRADŽIA</p><h2>Nuo kada skaičiuojame?</h2></div></div>
+      <div class="clock-form-row">
+        <label class="clock-field">Oficialios draugystės pradžia<input class="field" type="datetime-local" id="relationship-start"></label>
+        <button class="button" type="button" id="save-relationship-start">Išsaugoti datą ♥</button>
+      </div>
+      <p class="privacy-hint">Laikrodis skaičiuoja pagal pasirinktą datą ir laiką. Duomenys lieka šiame įrenginyje.</p>
+    </section>
+
+    <section class="clock-two-grid">
+      <article class="clock-info-card countdown-card">
+        <div class="clock-section-title"><span class="mini-icon">♡</span><div><p class="eyebrow">KITO SUSITIKIMO LAUKIMAS</p><h2>Iki pasimatymo liko...</h2></div></div>
+        <div class="countdown-value" id="meeting-countdown">Dar neįrašyta ♥</div>
+        <label class="clock-field">Kada planuojate susitikti?<input class="field" type="datetime-local" id="planned-meeting"></label>
+        <button class="button button-outline" type="button" id="save-planned-meeting">Išsaugoti susitikimo laiką</button>
+        <p class="form-feedback" id="meeting-feedback" aria-live="polite"></p>
+      </article>
+      <article class="clock-info-card meeting-card">
+        <div class="clock-section-title"><span class="mini-icon">✧</span><div><p class="eyebrow">TIKROS AKIMIRKOS</p><h2>Kiek kartų susitikome?</h2></div></div>
+        <div class="meeting-total"><strong id="meeting-total">0</strong><span>susitikimų</span></div>
+        <div class="inline-actions"><button class="button" type="button" id="meeting-add">Susitikome! ♥</button><button class="button button-quiet" type="button" id="meeting-undo" aria-label="Atšaukti paskutinį susitikimo skaičiavimą">−1</button></div>
+        <p class="privacy-hint">Po kiekvieno susitikimo vienas iš jūsų paspauskite mygtuką.</p>
+      </article>
+    </section>
+
+    <section class="clock-info-card compatibility-card">
+      <div class="clock-section-title"><span class="mini-icon">♡</span><div><p class="eyebrow">TAI ARBA TAS</p><h2>Kiek mes panašūs?</h2><p class="section-subtitle">Abu pasirinkite atsakymą į kiekvieną klausimą ir pažiūrėkite, kiek sutampa jūsų skoniai.</p></div></div>
+      <div class="compatibility-score"><strong id="compatibility-percent">—</strong><span id="compatibility-detail">Dar neatsakėte į klausimus.</span></div>
+      <div class="quiz-table" id="compatibility-quiz">
+        <div class="quiz-head"><span>Klausimas</span><span data-person-name="a">Domantukas</span><span data-person-name="b">Vaivutė</span></div>
+        <div class="quiz-row" data-question="0"><b>Idealus laikas</b><select class="field quiz-answer" data-person="d" aria-label="Pirmo žmogaus idealus laikas"><option value="">Pasirinkti</option><option>Rytas</option><option>Vakaras</option></select><select class="field quiz-answer" data-person="v" aria-label="Antro žmogaus idealus laikas"><option value="">Pasirinkti</option><option>Rytas</option><option>Vakaras</option></select></div>
+        <div class="quiz-row" data-question="1"><b>Laisvalaikis</b><select class="field quiz-answer" data-person="d" aria-label="Domantuko laisvalaikis"><option value="">Pasirinkti</option><option>Pasivaikščiojimas</option><option>Filmas</option></select><select class="field quiz-answer" data-person="v" aria-label="Vaivutės laisvalaikis"><option value="">Pasirinkti</option><option>Pasivaikščiojimas</option><option>Filmas</option></select></div>
+        <div class="quiz-row" data-question="2"><b>Žinutės ar skambučiai?</b><select class="field quiz-answer" data-person="d" aria-label="Domantuko bendravimas"><option value="">Pasirinkti</option><option>Žinutės</option><option>Skambučiai</option></select><select class="field quiz-answer" data-person="v" aria-label="Vaivutės bendravimas"><option value="">Pasirinkti</option><option>Žinutės</option><option>Skambučiai</option></select></div>
+        <div class="quiz-row" data-question="3"><b>Užkandžiai</b><select class="field quiz-answer" data-person="d" aria-label="Domantuko užkandžiai"><option value="">Pasirinkti</option><option>Saldūs</option><option>Sūrūs</option></select><select class="field quiz-answer" data-person="v" aria-label="Vaivutės užkandžiai"><option value="">Pasirinkti</option><option>Saldūs</option><option>Sūrūs</option></select></div>
+        <div class="quiz-row" data-question="4"><b>Pasimatymų planai</b><select class="field quiz-answer" data-person="d" aria-label="Domantuko planai"><option value="">Pasirinkti</option><option>Suplanuoti</option><option>Spontaniški</option></select><select class="field quiz-answer" data-person="v" aria-label="Vaivutės planai"><option value="">Pasirinkti</option><option>Suplanuoti</option><option>Spontaniški</option></select></div>
+        <div class="quiz-row" data-question="5"><b>Atostogos</b><select class="field quiz-answer" data-person="d" aria-label="Domantuko atostogos"><option value="">Pasirinkti</option><option>Prie jūros</option><option>Mieste</option></select><select class="field quiz-answer" data-person="v" aria-label="Vaivutės atostogos"><option value="">Pasirinkti</option><option>Prie jūros</option><option>Mieste</option></select></div>
+      </div>
+      <p class="privacy-hint">Tai linksmas žaidimas, o ne tikras santykių suderinamumo testas. Galite bet kada pakeisti atsakymus.</p>
+    </section>
+
+    <section class="clock-two-grid">
+      <article class="clock-info-card streak-card">
+        <div class="clock-section-title"><span class="mini-icon">🔥</span><div><p class="eyebrow">MŪSŲ BENDRAVIMO SERIJA</p><h2>Maži kasdieniai sveikinimai</h2></div></div>
+        <div class="streak-number"><strong id="streak-total">0</strong><span>dienų iš eilės</span></div>
+        <div class="streak-actions"><button class="button" id="mark-morning" type="button">☀ Labas rytas</button><button class="button button-outline" id="mark-night" type="button">☾ Labanakt</button></div>
+        <p class="form-feedback" id="streak-feedback" aria-live="polite">Pažymėkite, kai pasikeičiate dienos pasisveikinimu.</p>
+      </article>
+      <article class="clock-info-card distance-card">
+        <div class="clock-section-title"><span class="mini-icon">⌖</span><div><p class="eyebrow">KIEK MUS SKIRIA?</p><h2>Atstumas tarp mūsų</h2></div></div>
+        <div class="distance-value" id="distance-display">Dar neįrašytas ♥</div>
+        <label class="clock-field">Atstumas kilometrais<input class="field" id="distance-input" type="number" min="0" max="20000" step="0.1" placeholder="Pvz., 1,2"></label>
+        <button class="button button-outline" id="save-distance" type="button">Atnaujinti atstumą</button>
+        <p class="privacy-hint">Įrašykite apytikslį atstumą rankiniu būdu. Programa neseka jūsų buvimo vietos.</p>
+      </article>
+    </section>
+
+    <section class="clock-info-card firsts-card">
+      <div class="clock-section-title"><span class="mini-icon">✦</span><div><p class="eyebrow">MAŽI, BET SVARBŪS SKYRIAI</p><h2>Mūsų pirmųjų kartų kalendorius</h2><p class="section-subtitle">Įrašykite datas – jos bus išsaugotos automatiškai šiame įrenginyje.</p></div></div>
+      <div class="firsts-grid">
+        <label class="first-item"><span>💌 Pirmoji žinutė</span><input class="field first-date" type="datetime-local" data-first="message"><small id="first-message-label">Dar neįrašyta</small></label>
+        <label class="first-item"><span>🌷 Pirmas susitikimas</span><input class="field first-date" type="datetime-local" data-first="date"><small id="first-date-label">Dar neįrašyta</small></label>
+        <label class="first-item"><span>📞 Pirmas skambutis</span><input class="field first-date" type="datetime-local" data-first="call"><small id="first-call-label">Dar neįrašyta</small></label>
+      </div>
+    </section>
+
+    <section class="clock-two-grid">
+      <article class="clock-info-card timezone-card">
+        <div class="clock-section-title"><span class="mini-icon">◷</span><div><p class="eyebrow">KUR MES ESAME LAIKE?</p><h2>Laikrodžiai dviese</h2></div></div>
+        <div class="timezone-person"><label>Laiko juosta – <span data-person-name="a">Domantukas</span><select class="field" id="timezone-d"><option value="Europe/Vilnius">Vilnius</option><option value="Europe/London">Londonas</option><option value="Europe/Paris">Paryžius</option><option value="Europe/Berlin">Berlynas</option><option value="Europe/Warsaw">Varšuva</option><option value="Europe/Helsinki">Helsinkis</option><option value="Europe/Stockholm">Stokholmas</option><option value="America/New_York">Niujorkas</option><option value="Asia/Tokyo">Tokijas</option></select></label><strong id="time-d">--:--</strong></div>
+        <div class="timezone-person"><label>Laiko juosta – <span data-person-name="b">Vaivutė</span><select class="field" id="timezone-v"><option value="Europe/Vilnius">Vilnius</option><option value="Europe/London">Londonas</option><option value="Europe/Paris">Paryžius</option><option value="Europe/Berlin">Berlynas</option><option value="Europe/Warsaw">Varšuva</option><option value="Europe/Helsinki">Helsinkis</option><option value="Europe/Stockholm">Stokholmas</option><option value="America/New_York">Niujorkas</option><option value="Asia/Tokyo">Tokijas</option></select></label><strong id="time-v">--:--</strong></div>
+        <p class="privacy-hint">Laikas atsinaujina automatiškai pagal pasirinktas laiko juostas.</p>
+      </article>
+      <article class="clock-info-card weather-card">
+        <div class="clock-section-title"><span class="mini-icon">☼</span><div><p class="eyebrow">KOKS ORAS PAS MUS?</p><h2>Orų nuotaikos</h2></div></div>
+        <label class="clock-field"><span data-person-name="a">Domantukas</span> – oras<select class="field weather-select" id="weather-d"><option value="sun">☀ Saulėta</option><option value="cloud">☁ Debesuota</option><option value="rain">🌧 Lietus</option><option value="snow">❄ Sninga</option><option value="wind">🌬 Vėjuota</option><option value="fog">🌫 Rūkas</option></select></label>
+        <label class="clock-field"><span data-person-name="b">Vaivutė</span> – oras<select class="field weather-select" id="weather-v"><option value="sun">☀ Saulėta</option><option value="cloud">☁ Debesuota</option><option value="rain">🌧 Lietus</option><option value="snow">❄ Sninga</option><option value="wind">🌬 Vėjuota</option><option value="fog">🌫 Rūkas</option></select></label>
+        <p class="weather-summary" id="weather-summary">Pas abu – graži diena. ♥</p>
+        <p class="privacy-hint">Orus pasirinkite patys. Automatinė orų prognozė be interneto neveikia.</p>
+      </article>
+    </section>
+
+    <section class="clock-info-card messages-card">
+      <div class="clock-section-title"><span class="mini-icon">✉</span><div><p class="eyebrow">MAŽI SKAIČIAI, DAUG JAUSMŲ</p><h2>Mūsų žinučių skaitiklis</h2><p class="section-subtitle">Smagūs skaičiai, kuriuos galite pildyti po pokalbio.</p></div></div>
+      <div class="message-counters">
+        <div class="message-counter"><span>💬</span><strong id="messages-total">0</strong><small>žinučių</small><button class="button button-outline" type="button" id="message-add">+ Žinutė</button></div>
+        <div class="message-counter"><span>💗</span><strong id="hearts-total">0</strong><small>širdelių</small><button class="button button-outline" type="button" id="heart-add">+ Širdelė</button></div>
+      </div>
+      <p class="privacy-hint">Skaitiklis nėra prijungtas prie SMS ar kitų pokalbių programėlių – skaičius didinate patys.</p>
+    </section>
+
+    <section class="clock-end-note"><span>♡</span><p>Ne skaičiai daro jūsų istoriją ypatingą. Jie tik primena, kiek daug mažų akimirkų jau sukūrėte kartu.</p><b data-couple-names>Domantukas ♥ Vaivutė</b></section>
+  </main>
+
+  <footer class="site-footer"><span data-footer-message>Domantukui ir Vaivutei – su meile. ♥</span><span class="offline-status" id="offline-status"><i></i> Tikrinamas ryšys…</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
